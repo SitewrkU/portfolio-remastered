@@ -1,11 +1,42 @@
 .footer{
+  --girl-width: clamp(150px, 15vw, 200px);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: clamp(160px, 14vw, 200px);
+  padding-top: var(--space-2);
+
   font-size: var(--text-lg);
 
   .main{
+    position: relative;   /* точка відліку для дівчини */
     display: flex;
+    gap: var(--space-4);
+
     .links{
       margin-left: auto;
+      white-space: nowrap;
     }
+  }
+
+  .girl{
+    position: absolute;
+    left: 0;
+    bottom: 100%;         /* стоїть на верхньому краї тексту, незалежно від кількості рядків */
+    z-index: -1;
+
+    width: var(--girl-width);
+    height: auto;
+
+    pointer-events: none;
+    user-select: none;
+
+    transform: translate(-47.2%, 5.2%);
   }
 
   .version{

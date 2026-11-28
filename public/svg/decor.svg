@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 800">
+    <defs>
+        <!-- Smooth fade from left to right -->
+        <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="white" stop-opacity="0"/>
+            <stop offset="100%" stop-color="white" stop-opacity="1"/>
+        </linearGradient>
+
+        <mask id="fadeMask">
+            <rect width="400" height="800" fill="url(#fade)"/>
+        </mask>
+
+        <!-- Evenly spaced dots -->
+        <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="12" cy="12" r="1.7" fill="#4f7566"/>
+        </pattern>
+    </defs>
+
+    <rect width="400" height="800"
+          fill="url(#dots)"
+          opacity="0.65"
+          mask="url(#fadeMask)"/>
+</svg>

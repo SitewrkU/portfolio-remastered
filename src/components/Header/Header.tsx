@@ -17,7 +17,14 @@ const Header = ({user, username}:userData) => {
   const {t} = useTranslation();
 
   return (
-    <motion.div variants={container} initial="hidden" animate="show">
+    <motion.div variants={container} initial="hidden" animate="show" className={styles.header}>
+      <img
+        className={styles.decor}
+        src={`${import.meta.env.BASE_URL}svg/decor.svg`}
+        alt=""
+        aria-hidden="true"
+      />
+
       <motion.h1 variants={fadeUp} className={styles.greeting}>{t('greeting', { name: user.name })}</motion.h1>
 
       <div className={styles.userInfo}>
